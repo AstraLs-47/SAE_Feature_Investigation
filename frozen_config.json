@@ -1,0 +1,69 @@
+{
+  "model_name": "gpt2",
+  "sae_release": "gpt2-small-res-jb",
+  "hook_name": "blocks.8.hook_resid_pre",
+  "position_rule": "final_prompt_token (-1)",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "prompt_hash": "d8e1dbaa4cadb300",
+  "unrelated_hash": "12115f35b2b4becb",
+  "features": {
+    "negation": {
+      "latent_id": 11302,
+      "target_token": " false",
+      "target_id": 3991,
+      "contrast_token": " true",
+      "contrast_id": 2081,
+      "strength_s": 15.0,
+      "strength_2s": 30.0
+    },
+    "certainty": {
+      "latent_id": 23490,
+      "target_token": " uncertain",
+      "target_id": 8627,
+      "contrast_token": " certain",
+      "contrast_id": 1728,
+      "strength_s": 15.0,
+      "strength_2s": 30.0
+    },
+    "obligation": {
+      "latent_id": 14118,
+      "target_token": " required",
+      "target_id": 2672,
+      "contrast_token": " allowed",
+      "contrast_id": 3142,
+      "strength_s": 15.0,
+      "strength_2s": 30.0
+    },
+    "past_present": {
+      "latent_id": 3843,
+      "target_token": " past",
+      "target_id": 1613,
+      "contrast_token": " present",
+      "contrast_id": 1944,
+      "strength_s": 15.0,
+      "strength_2s": 30.0
+    },
+    "conditional": {
+      "latent_id": 16021,
+      "target_token": " conditional",
+      "target_id": 26340,
+      "contrast_token": " definite",
+      "contrast_id": 21892,
+      "strength_s": 15.0,
+      "strength_2s": 30.0
+    },
+    "word_sense": {
+      "latent_id": 8449,
+      "target_token": " water",
+      "target_id": 1660,
+      "contrast_token": " money",
+      "contrast_id": 1637,
+      "strength_s": 15.0,
+      "strength_2s": 30.0
+    }
+  }
+}

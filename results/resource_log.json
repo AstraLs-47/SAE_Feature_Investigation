@@ -1,0 +1,9 @@
+{
+  "device": "cpu",
+  "cpu_threads": 1,
+  "runtime_sec": 361.7,
+  "rss_start_mb": 415.6,
+  "rss_end_mb": 2212.8,
+  "peak_rss_mb": 2212.8,
+  "cuda_peak_mb": 0.0
+}

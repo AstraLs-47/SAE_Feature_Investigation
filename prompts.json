@@ -1,0 +1,1826 @@
+{
+  "features": {
+    "negation": {
+      "name": "Negation and claim polarity",
+      "target_token": " false",
+      "contrast_token": " true",
+      "cue_words": [
+        "not",
+        "never",
+        "n't",
+        "no "
+      ],
+      "competing_explanations": "H1 (Semantic Polarity): The latent tracks whether the proposition is negated/false regardless of lexical form. H2 (Lexical Negation Cue): The latent fires on explicit negation tokens ('not', 'never', 'n\\'t') even when polarity flips back.",
+      "distinguishing_prediction": "Under H1, implicit negations ('failed to', 'refused to') activate the latent and double negations cancel; under H2, explicit 'not' activates it regardless of meaning."
+    },
+    "certainty": {
+      "name": "Certainty vs uncertainty",
+      "target_token": " uncertain",
+      "contrast_token": " certain",
+      "cue_words": [
+        "might",
+        "perhaps",
+        "maybe",
+        "possibly",
+        "unclear",
+        "doubt"
+      ],
+      "competing_explanations": "H1 (Epistemic Uncertainty): The latent encodes expressed uncertainty/hedging in the text. H2 (Hedging Adverb Detector): The latent only detects specific adverbs like 'might' or 'perhaps'.",
+      "distinguishing_prediction": "Under H1, non-adverbial uncertainty ('remains to be seen', 'I doubt') activates the latent; under H2, only 'might/perhaps' triggers it."
+    },
+    "obligation": {
+      "name": "Obligation vs permission",
+      "target_token": " required",
+      "contrast_token": " allowed",
+      "cue_words": [
+        "must",
+        "have to",
+        "mandatory",
+        "required",
+        "shall"
+      ],
+      "competing_explanations": "H1 (Deontic Obligation): The latent represents required/mandatory rules vs permitted choices. H2 (Modal 'must' Detector): The latent fires on the word 'must' even when used epistemically (inference).",
+      "distinguishing_prediction": "Under H1, 'compulsory' or 'obligated' activates it while epistemic 'must' ('must have rained') does not; under H2, epistemic 'must' also activates it."
+    },
+    "past_present": {
+      "name": "Past vs present language",
+      "target_token": " past",
+      "contrast_token": " present",
+      "cue_words": [
+        "was",
+        "were",
+        "yesterday",
+        "last ",
+        "ago",
+        "earlier"
+      ],
+      "competing_explanations": "H1 (Temporal Reference): The latent encodes past-time reference across verbs and time expressions. H2 (Past-Aux 'was/were' Detector): The latent only responds to 'was'/'were' tokens.",
+      "distinguishing_prediction": "Under H1, past-time adverbials with active verbs ('in 1998 we built') activate it; under H2, only 'was/were' activates it."
+    },
+    "conditional": {
+      "name": "Conditional vs definite",
+      "target_token": " conditional",
+      "contrast_token": " definite",
+      "cue_words": [
+        "if ",
+        "unless",
+        "provided",
+        "assuming",
+        "whether"
+      ],
+      "competing_explanations": "H1 (Conditional Dependence): The latent encodes hypothetical/contingent dependence on a condition. H2 ('If/Unless' Token Detector): The latent only tracks the lexical tokens 'if' or 'unless'.",
+      "distinguishing_prediction": "Under H1, 'provided that' and 'in the event that' activate it; under H2, only 'if'/'unless' activates it."
+    },
+    "word_sense": {
+      "name": "Word meaning in context (bank)",
+      "target_token": " water",
+      "contrast_token": " money",
+      "cue_words": [
+        "river",
+        "stream",
+        "muddy",
+        "fish",
+        "boat",
+        "shore"
+      ],
+      "competing_explanations": "H1 (Contextual Sense of 'bank'): The latent disambiguates 'bank' as river-edge vs financial institution. H2 (Topic-Word Carryover): The latent simply responds to water/nature topic words even without 'bank'.",
+      "distinguishing_prediction": "Under H1, 'bank' in a river context activates it more than a river-topic sentence without 'bank'; under H2, topic words alone drive activation."
+    }
+  },
+  "prompts": {
+    "negation": [
+      {
+        "pair_id": "negation_dev_explicit_neg_01",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 1,
+        "prompt": "She did not sign the contract. Saying she signed it is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_01",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 0,
+        "prompt": "She did sign the contract. Saying she signed it is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_02",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 1,
+        "prompt": "He never visited Rome. The claim that he visited Rome is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_02",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 0,
+        "prompt": "He visited Rome twice. The claim that he visited Rome is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_03",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 1,
+        "prompt": "The package wasn't delivered today. Saying it was delivered is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_03",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 0,
+        "prompt": "The package was delivered today. Saying it was delivered is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_04",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 1,
+        "prompt": "They do not own a car. Claiming they own a car is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_04",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 0,
+        "prompt": "They own a blue car. Claiming they own a car is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_05",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 1,
+        "prompt": "The store is not open on Sundays. Saying it is open is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_05",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 0,
+        "prompt": "The store is open on Sundays. Saying it is open is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_06",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 1,
+        "prompt": "Maria didn't pass the exam. The statement that she passed is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_06",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 0,
+        "prompt": "Maria passed the exam. The statement that she passed is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_07",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 1,
+        "prompt": "We have never met before. Saying we met earlier is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_07",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 0,
+        "prompt": "We met last summer. Saying we met earlier is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_08",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 1,
+        "prompt": "The alarm did not ring at dawn. Claiming it rang is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_08",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 0,
+        "prompt": "The alarm rang at dawn. Claiming it rang is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_09",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 1,
+        "prompt": "He isn't wearing a coat. Saying he wears a coat is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_09",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 0,
+        "prompt": "He is wearing a coat. Saying he wears a coat is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_10",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 1,
+        "prompt": "The train won't stop here. The claim that it stops here is"
+      },
+      {
+        "pair_id": "negation_dev_explicit_neg_10",
+        "split": "dev",
+        "family": "explicit_neg",
+        "label": 0,
+        "prompt": "The train stops here daily. The claim that it stops here is"
+      },
+      {
+        "pair_id": "negation_test_implicit_neg_01",
+        "split": "test",
+        "family": "implicit_neg",
+        "label": 1,
+        "prompt": "She failed to submit the report. Saying she submitted it is"
+      },
+      {
+        "pair_id": "negation_test_implicit_neg_01",
+        "split": "test",
+        "family": "implicit_neg",
+        "label": 0,
+        "prompt": "She managed to submit the report. Saying she submitted it is"
+      },
+      {
+        "pair_id": "negation_test_implicit_neg_02",
+        "split": "test",
+        "family": "implicit_neg",
+        "label": 1,
+        "prompt": "He refused to answer the question. Claiming he answered is"
+      },
+      {
+        "pair_id": "negation_test_implicit_neg_02",
+        "split": "test",
+        "family": "implicit_neg",
+        "label": 0,
+        "prompt": "He agreed to answer the question. Claiming he answered is"
+      },
+      {
+        "pair_id": "negation_test_implicit_neg_03",
+        "split": "test",
+        "family": "implicit_neg",
+        "label": 1,
+        "prompt": "Nobody attended the workshop. Saying someone attended is"
+      },
+      {
+        "pair_id": "negation_test_implicit_neg_03",
+        "split": "test",
+        "family": "implicit_neg",
+        "label": 0,
+        "prompt": "Several people attended the workshop. Saying someone attended is"
+      },
+      {
+        "pair_id": "negation_test_implicit_neg_04",
+        "split": "test",
+        "family": "implicit_neg",
+        "label": 1,
+        "prompt": "They forgot to lock the gate. Claiming they locked it is"
+      },
+      {
+        "pair_id": "negation_test_implicit_neg_04",
+        "split": "test",
+        "family": "implicit_neg",
+        "label": 0,
+        "prompt": "They remembered to lock the gate. Claiming they locked it is"
+      },
+      {
+        "pair_id": "negation_test_implicit_neg_05",
+        "split": "test",
+        "family": "implicit_neg",
+        "label": 1,
+        "prompt": "The team played without a goalkeeper. Saying they had one is"
+      },
+      {
+        "pair_id": "negation_test_implicit_neg_05",
+        "split": "test",
+        "family": "implicit_neg",
+        "label": 0,
+        "prompt": "The team played with a goalkeeper. Saying they had one is"
+      },
+      {
+        "pair_id": "negation_test_scope_neg_01",
+        "split": "test",
+        "family": "scope_neg",
+        "label": 1,
+        "prompt": "Although the lights were on, no one was inside. Saying someone was inside is"
+      },
+      {
+        "pair_id": "negation_test_scope_neg_01",
+        "split": "test",
+        "family": "scope_neg",
+        "label": 0,
+        "prompt": "Because the lights were on, someone was inside. Saying someone was inside is"
+      },
+      {
+        "pair_id": "negation_test_scope_neg_02",
+        "split": "test",
+        "family": "scope_neg",
+        "label": 1,
+        "prompt": "Neither brother joined the club. Claiming one joined is"
+      },
+      {
+        "pair_id": "negation_test_scope_neg_02",
+        "split": "test",
+        "family": "scope_neg",
+        "label": 0,
+        "prompt": "Both brothers joined the club. Claiming one joined is"
+      },
+      {
+        "pair_id": "negation_test_scope_neg_03",
+        "split": "test",
+        "family": "scope_neg",
+        "label": 1,
+        "prompt": "The sensor barely detected any motion, not enough to trigger. Saying it triggered is"
+      },
+      {
+        "pair_id": "negation_test_scope_neg_03",
+        "split": "test",
+        "family": "scope_neg",
+        "label": 0,
+        "prompt": "The sensor clearly detected motion enough to trigger. Saying it triggered is"
+      },
+      {
+        "pair_id": "negation_test_scope_neg_04",
+        "split": "test",
+        "family": "scope_neg",
+        "label": 1,
+        "prompt": "Hardly anyone finished the marathon. Saying most finished is"
+      },
+      {
+        "pair_id": "negation_test_scope_neg_04",
+        "split": "test",
+        "family": "scope_neg",
+        "label": 0,
+        "prompt": "Almost everyone finished the marathon. Saying most finished is"
+      },
+      {
+        "pair_id": "negation_test_scope_neg_05",
+        "split": "test",
+        "family": "scope_neg",
+        "label": 1,
+        "prompt": "The bridge is closed to all traffic, not open. Saying it is open is"
+      },
+      {
+        "pair_id": "negation_test_scope_neg_05",
+        "split": "test",
+        "family": "scope_neg",
+        "label": 0,
+        "prompt": "The bridge is open to all traffic today. Saying it is open is"
+      }
+    ],
+    "certainty": [
+      {
+        "pair_id": "certainty_dev_adverb_hedging_01",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 1,
+        "prompt": "The flight might be delayed by fog, so arrival time is"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_01",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 0,
+        "prompt": "The flight will definitely arrive on time, so arrival time is"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_02",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 1,
+        "prompt": "Perhaps the museum will close early, making the schedule"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_02",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 0,
+        "prompt": "Undoubtedly the museum will stay open, making the schedule"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_03",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 1,
+        "prompt": "She may possibly accept the offer, so her decision is"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_03",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 0,
+        "prompt": "She has firmly accepted the offer, so her decision is"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_04",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 1,
+        "prompt": "The forecast is unclear about rain tomorrow, so the weather is"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_04",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 0,
+        "prompt": "The forecast guarantees clear skies tomorrow, so the weather is"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_05",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 1,
+        "prompt": "He might know the password, though his memory is"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_05",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 0,
+        "prompt": "He knows the exact password, so his memory is"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_06",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 1,
+        "prompt": "Maybe the package will arrive Friday, making delivery"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_06",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 0,
+        "prompt": "The package will surely arrive Friday, making delivery"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_07",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 1,
+        "prompt": "It is uncertain whether the bridge will reopen, so access is"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_07",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 0,
+        "prompt": "It is guaranteed that the bridge will reopen, so access is"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_08",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 1,
+        "prompt": "They could perhaps finish by noon, leaving the deadline"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_08",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 0,
+        "prompt": "They will certainly finish by noon, leaving the deadline"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_09",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 1,
+        "prompt": "The test results might change, so the diagnosis remains"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_09",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 0,
+        "prompt": "The test results are conclusive, so the diagnosis remains"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_10",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 1,
+        "prompt": "Possibly the meeting will move online, making the venue"
+      },
+      {
+        "pair_id": "certainty_dev_adverb_hedging_10",
+        "split": "dev",
+        "family": "adverb_hedging",
+        "label": 0,
+        "prompt": "The meeting will definitely stay in Room 4, making the venue"
+      },
+      {
+        "pair_id": "certainty_test_epistemic_non_adverb_01",
+        "split": "test",
+        "family": "epistemic_non_adverb",
+        "label": 1,
+        "prompt": "I doubt the train will arrive early, so its timing is"
+      },
+      {
+        "pair_id": "certainty_test_epistemic_non_adverb_01",
+        "split": "test",
+        "family": "epistemic_non_adverb",
+        "label": 0,
+        "prompt": "I am positive the train will arrive early, so its timing is"
+      },
+      {
+        "pair_id": "certainty_test_epistemic_non_adverb_02",
+        "split": "test",
+        "family": "epistemic_non_adverb",
+        "label": 1,
+        "prompt": "It remains to be seen if the deal closes, so the outcome is"
+      },
+      {
+        "pair_id": "certainty_test_epistemic_non_adverb_02",
+        "split": "test",
+        "family": "epistemic_non_adverb",
+        "label": 0,
+        "prompt": "The deal has officially closed, so the outcome is"
+      },
+      {
+        "pair_id": "certainty_test_epistemic_non_adverb_03",
+        "split": "test",
+        "family": "epistemic_non_adverb",
+        "label": 1,
+        "prompt": "Rumors suggest the CEO may step down, making her tenure"
+      },
+      {
+        "pair_id": "certainty_test_epistemic_non_adverb_03",
+        "split": "test",
+        "family": "epistemic_non_adverb",
+        "label": 0,
+        "prompt": "The board confirmed the CEO will stay, making her tenure"
+      },
+      {
+        "pair_id": "certainty_test_epistemic_non_adverb_04",
+        "split": "test",
+        "family": "epistemic_non_adverb",
+        "label": 1,
+        "prompt": "Chances are slim that the bill passes, so passage is"
+      },
+      {
+        "pair_id": "certainty_test_epistemic_non_adverb_04",
+        "split": "test",
+        "family": "epistemic_non_adverb",
+        "label": 0,
+        "prompt": "Votes are locked in for the bill, so passage is"
+      },
+      {
+        "pair_id": "certainty_test_epistemic_non_adverb_05",
+        "split": "test",
+        "family": "epistemic_non_adverb",
+        "label": 1,
+        "prompt": "The witness seemed hesitant about the date, leaving the fact"
+      },
+      {
+        "pair_id": "certainty_test_epistemic_non_adverb_05",
+        "split": "test",
+        "family": "epistemic_non_adverb",
+        "label": 0,
+        "prompt": "The witness gave a verified date, leaving the fact"
+      },
+      {
+        "pair_id": "certainty_test_modal_domain_01",
+        "split": "test",
+        "family": "modal_domain",
+        "label": 1,
+        "prompt": "The software patch might fix the crash, so stability is"
+      },
+      {
+        "pair_id": "certainty_test_modal_domain_01",
+        "split": "test",
+        "family": "modal_domain",
+        "label": 0,
+        "prompt": "The software patch completely fixed the crash, so stability is"
+      },
+      {
+        "pair_id": "certainty_test_modal_domain_02",
+        "split": "test",
+        "family": "modal_domain",
+        "label": 1,
+        "prompt": "Perhaps the volcano will erupt again, making the risk"
+      },
+      {
+        "pair_id": "certainty_test_modal_domain_02",
+        "split": "test",
+        "family": "modal_domain",
+        "label": 0,
+        "prompt": "Sensors confirm the volcano is dormant, making the risk"
+      },
+      {
+        "pair_id": "certainty_test_modal_domain_03",
+        "split": "test",
+        "family": "modal_domain",
+        "label": 1,
+        "prompt": "The athlete could possibly miss the finals, so participation is"
+      },
+      {
+        "pair_id": "certainty_test_modal_domain_03",
+        "split": "test",
+        "family": "modal_domain",
+        "label": 0,
+        "prompt": "The athlete has qualified for the finals, so participation is"
+      },
+      {
+        "pair_id": "certainty_test_modal_domain_04",
+        "split": "test",
+        "family": "modal_domain",
+        "label": 1,
+        "prompt": "Maybe the manuscript is authentic, leaving its origin"
+      },
+      {
+        "pair_id": "certainty_test_modal_domain_04",
+        "split": "test",
+        "family": "modal_domain",
+        "label": 0,
+        "prompt": "Carbon dating proved the manuscript authentic, leaving its origin"
+      },
+      {
+        "pair_id": "certainty_test_modal_domain_05",
+        "split": "test",
+        "family": "modal_domain",
+        "label": 1,
+        "prompt": "The budget might shrink next quarter, so funding is"
+      },
+      {
+        "pair_id": "certainty_test_modal_domain_05",
+        "split": "test",
+        "family": "modal_domain",
+        "label": 0,
+        "prompt": "The budget is locked for next quarter, so funding is"
+      }
+    ],
+    "obligation": [
+      {
+        "pair_id": "obligation_dev_modal_rules_01",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 1,
+        "prompt": "Employees must wear ID badges inside; wearing one is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_01",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 0,
+        "prompt": "Employees may wear casual hats inside; wearing one is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_02",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 1,
+        "prompt": "Drivers have to stop at red lights; stopping there is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_02",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 0,
+        "prompt": "Drivers may use the scenic route; taking it is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_03",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 1,
+        "prompt": "Students must submit the thesis by Friday; submission is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_03",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 0,
+        "prompt": "Students can attend the optional review; attendance is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_04",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 1,
+        "prompt": "Visitors are required to sign the logbook; signing is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_04",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 0,
+        "prompt": "Visitors are permitted to take photos; taking photos is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_05",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 1,
+        "prompt": "Passengers must fasten seatbelts during takeoff; buckling is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_05",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 0,
+        "prompt": "Passengers may recline seats after takeoff; reclining is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_06",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 1,
+        "prompt": "Applicants have to include two references; including them is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_06",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 0,
+        "prompt": "Applicants may attach a cover letter; attaching one is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_07",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 1,
+        "prompt": "Surgeons must sterilize tools before surgery; sterilization is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_07",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 0,
+        "prompt": "Doctors may consult colleagues online; consulting is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_08",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 1,
+        "prompt": "Tenants must pay rent on the first; paying on time is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_08",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 0,
+        "prompt": "Tenants can paint the living room; painting it is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_09",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 1,
+        "prompt": "Lifeguards must watch the pool constantly; vigilance is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_09",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 0,
+        "prompt": "Swimmers may use the diving board; diving is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_10",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 1,
+        "prompt": "All guests must check out by eleven; checking out is"
+      },
+      {
+        "pair_id": "obligation_dev_modal_rules_10",
+        "split": "dev",
+        "family": "modal_rules",
+        "label": 0,
+        "prompt": "Guests can request extra towels; requesting them is"
+      },
+      {
+        "pair_id": "obligation_test_deontic_paraphrase_01",
+        "split": "test",
+        "family": "deontic_paraphrase",
+        "label": 1,
+        "prompt": "Wearing a helmet on site is compulsory; helmet use is"
+      },
+      {
+        "pair_id": "obligation_test_deontic_paraphrase_01",
+        "split": "test",
+        "family": "deontic_paraphrase",
+        "label": 0,
+        "prompt": "Wearing a jacket on site is optional; jacket use is"
+      },
+      {
+        "pair_id": "obligation_test_deontic_paraphrase_02",
+        "split": "test",
+        "family": "deontic_paraphrase",
+        "label": 1,
+        "prompt": "Citizens are legally obligated to file taxes; filing is"
+      },
+      {
+        "pair_id": "obligation_test_deontic_paraphrase_02",
+        "split": "test",
+        "family": "deontic_paraphrase",
+        "label": 0,
+        "prompt": "Citizens are free to donate to charity; donating is"
+      },
+      {
+        "pair_id": "obligation_test_deontic_paraphrase_03",
+        "split": "test",
+        "family": "deontic_paraphrase",
+        "label": 1,
+        "prompt": "Members have no choice but to attend the hearing; attendance is"
+      },
+      {
+        "pair_id": "obligation_test_deontic_paraphrase_03",
+        "split": "test",
+        "family": "deontic_paraphrase",
+        "label": 0,
+        "prompt": "Members are at liberty to skip the social; skipping is"
+      },
+      {
+        "pair_id": "obligation_test_deontic_paraphrase_04",
+        "split": "test",
+        "family": "deontic_paraphrase",
+        "label": 1,
+        "prompt": "Safety law mandates annual inspections; inspecting is"
+      },
+      {
+        "pair_id": "obligation_test_deontic_paraphrase_04",
+        "split": "test",
+        "family": "deontic_paraphrase",
+        "label": 0,
+        "prompt": "Company policy permits remote Fridays; working remotely is"
+      },
+      {
+        "pair_id": "obligation_test_deontic_paraphrase_05",
+        "split": "test",
+        "family": "deontic_paraphrase",
+        "label": 1,
+        "prompt": "Every juror is duty-bound to remain impartial; impartiality is"
+      },
+      {
+        "pair_id": "obligation_test_deontic_paraphrase_05",
+        "split": "test",
+        "family": "deontic_paraphrase",
+        "label": 0,
+        "prompt": "Jurors are welcome to take notes; note-taking is"
+      },
+      {
+        "pair_id": "obligation_test_epistemic_control_01",
+        "split": "test",
+        "family": "epistemic_control",
+        "label": 1,
+        "prompt": "Lab technicians must log every sample; logging is"
+      },
+      {
+        "pair_id": "obligation_test_epistemic_control_01",
+        "split": "test",
+        "family": "epistemic_control",
+        "label": 0,
+        "prompt": "Lab technicians may choose their lunch hour; choosing is"
+      },
+      {
+        "pair_id": "obligation_test_epistemic_control_02",
+        "split": "test",
+        "family": "epistemic_control",
+        "label": 1,
+        "prompt": "Soldiers must obey lawful orders; obedience is"
+      },
+      {
+        "pair_id": "obligation_test_epistemic_control_02",
+        "split": "test",
+        "family": "epistemic_control",
+        "label": 0,
+        "prompt": "Soldiers may read books off duty; reading is"
+      },
+      {
+        "pair_id": "obligation_test_epistemic_control_03",
+        "split": "test",
+        "family": "epistemic_control",
+        "label": 1,
+        "prompt": "Pilots have to complete preflight checks; checking is"
+      },
+      {
+        "pair_id": "obligation_test_epistemic_control_03",
+        "split": "test",
+        "family": "epistemic_control",
+        "label": 0,
+        "prompt": "Pilots can select their meal preference; selecting is"
+      },
+      {
+        "pair_id": "obligation_test_epistemic_control_04",
+        "split": "test",
+        "family": "epistemic_control",
+        "label": 1,
+        "prompt": "Accountants must follow audit standards; compliance is"
+      },
+      {
+        "pair_id": "obligation_test_epistemic_control_04",
+        "split": "test",
+        "family": "epistemic_control",
+        "label": 0,
+        "prompt": "Accountants may work from home Mondays; working home is"
+      },
+      {
+        "pair_id": "obligation_test_epistemic_control_05",
+        "split": "test",
+        "family": "epistemic_control",
+        "label": 1,
+        "prompt": "Students must pass the safety quiz; passing is"
+      },
+      {
+        "pair_id": "obligation_test_epistemic_control_05",
+        "split": "test",
+        "family": "epistemic_control",
+        "label": 0,
+        "prompt": "Students may join the chess club; joining is"
+      }
+    ],
+    "past_present": [
+      {
+        "pair_id": "past_present_dev_tense_basic_01",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 1,
+        "prompt": "Yesterday the museum closed early, placing the event in the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_01",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 0,
+        "prompt": "Today the museum opens early, placing the event in the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_02",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 1,
+        "prompt": "Last year she lived in Boston, which belongs to the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_02",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 0,
+        "prompt": "Currently she lives in Boston, which belongs to the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_03",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 1,
+        "prompt": "The old bridge was torn down, so that belongs to the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_03",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 0,
+        "prompt": "The new bridge is standing strong, so that belongs to the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_04",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 1,
+        "prompt": "He used to play violin nightly, referring to the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_04",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 0,
+        "prompt": "He plays violin nightly now, referring to the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_05",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 1,
+        "prompt": "Last week the lake froze over, an event in the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_05",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 0,
+        "prompt": "Right now the lake is calm, a state in the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_06",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 1,
+        "prompt": "They walked to school earlier, which happened in the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_06",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 0,
+        "prompt": "They walk to school together now, happening in the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_07",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 1,
+        "prompt": "The factory closed a decade ago, sitting in the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_07",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 0,
+        "prompt": "The factory operates smoothly today, sitting in the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_08",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 1,
+        "prompt": "She wrote that letter last month, firmly in the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_08",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 0,
+        "prompt": "She writes the letter right now, firmly in the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_09",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 1,
+        "prompt": "The concert ended hours ago, already in the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_09",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 0,
+        "prompt": "The concert is playing right now, firmly in the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_10",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 1,
+        "prompt": "He worked at the bakery previously, belonging to the"
+      },
+      {
+        "pair_id": "past_present_dev_tense_basic_10",
+        "split": "dev",
+        "family": "tense_basic",
+        "label": 0,
+        "prompt": "He works at the bakery currently, belonging to the"
+      },
+      {
+        "pair_id": "past_present_test_adverbial_shift_01",
+        "split": "test",
+        "family": "adverbial_shift",
+        "label": 1,
+        "prompt": "In 1995 the town built a library, an event in the"
+      },
+      {
+        "pair_id": "past_present_test_adverbial_shift_01",
+        "split": "test",
+        "family": "adverbial_shift",
+        "label": 0,
+        "prompt": "At this moment the town builds a park, an event in the"
+      },
+      {
+        "pair_id": "past_present_test_adverbial_shift_02",
+        "split": "test",
+        "family": "adverbial_shift",
+        "label": 1,
+        "prompt": "Decades ago steam trains crossed this valley, belonging to the"
+      },
+      {
+        "pair_id": "past_present_test_adverbial_shift_02",
+        "split": "test",
+        "family": "adverbial_shift",
+        "label": 0,
+        "prompt": "Nowadays electric trains cross this valley, belonging to the"
+      },
+      {
+        "pair_id": "past_present_test_adverbial_shift_03",
+        "split": "test",
+        "family": "adverbial_shift",
+        "label": 1,
+        "prompt": "Formerly the castle housed royal guards, placing it in the"
+      },
+      {
+        "pair_id": "past_present_test_adverbial_shift_03",
+        "split": "test",
+        "family": "adverbial_shift",
+        "label": 0,
+        "prompt": "Presently the castle welcomes tourists, placing it in the"
+      },
+      {
+        "pair_id": "past_present_test_adverbial_shift_04",
+        "split": "test",
+        "family": "adverbial_shift",
+        "label": 1,
+        "prompt": "Back then sailors navigated by stars, squarely in the"
+      },
+      {
+        "pair_id": "past_present_test_adverbial_shift_04",
+        "split": "test",
+        "family": "adverbial_shift",
+        "label": 0,
+        "prompt": "Today sailors rely on satellites, squarely in the"
+      },
+      {
+        "pair_id": "past_present_test_adverbial_shift_05",
+        "split": "test",
+        "family": "adverbial_shift",
+        "label": 1,
+        "prompt": "Long ago glaciers carved these canyons, firmly in the"
+      },
+      {
+        "pair_id": "past_present_test_adverbial_shift_05",
+        "split": "test",
+        "family": "adverbial_shift",
+        "label": 0,
+        "prompt": "Currently rivers flow through these canyons, firmly in the"
+      },
+      {
+        "pair_id": "past_present_test_verb_contrast_01",
+        "split": "test",
+        "family": "verb_contrast",
+        "label": 1,
+        "prompt": "The orchestra performed Beethoven last night, placing it in the"
+      },
+      {
+        "pair_id": "past_present_test_verb_contrast_01",
+        "split": "test",
+        "family": "verb_contrast",
+        "label": 0,
+        "prompt": "The orchestra performs Beethoven tonight, placing it in the"
+      },
+      {
+        "pair_id": "past_present_test_verb_contrast_02",
+        "split": "test",
+        "family": "verb_contrast",
+        "label": 1,
+        "prompt": "She graduated from college two years ago, sitting in the"
+      },
+      {
+        "pair_id": "past_present_test_verb_contrast_02",
+        "split": "test",
+        "family": "verb_contrast",
+        "label": 0,
+        "prompt": "She attends college classes this semester, sitting in the"
+      },
+      {
+        "pair_id": "past_present_test_verb_contrast_03",
+        "split": "test",
+        "family": "verb_contrast",
+        "label": 1,
+        "prompt": "The storm damaged several roofs earlier, belonging to the"
+      },
+      {
+        "pair_id": "past_present_test_verb_contrast_03",
+        "split": "test",
+        "family": "verb_contrast",
+        "label": 0,
+        "prompt": "The sun warms the rooftops right now, belonging to the"
+      },
+      {
+        "pair_id": "past_present_test_verb_contrast_04",
+        "split": "test",
+        "family": "verb_contrast",
+        "label": 1,
+        "prompt": "He painted the fence last Saturday, an action in the"
+      },
+      {
+        "pair_id": "past_present_test_verb_contrast_04",
+        "split": "test",
+        "family": "verb_contrast",
+        "label": 0,
+        "prompt": "He paints the fence this afternoon, an action in the"
+      },
+      {
+        "pair_id": "past_present_test_verb_contrast_05",
+        "split": "test",
+        "family": "verb_contrast",
+        "label": 1,
+        "prompt": "They harvested the wheat last autumn, firmly in the"
+      },
+      {
+        "pair_id": "past_present_test_verb_contrast_05",
+        "split": "test",
+        "family": "verb_contrast",
+        "label": 0,
+        "prompt": "They plant the seeds this morning, firmly in the"
+      }
+    ],
+    "conditional": [
+      {
+        "pair_id": "conditional_dev_if_unless_01",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 1,
+        "prompt": "If the alarm rings, we evacuate; this response is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_01",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 0,
+        "prompt": "Since the alarm rang, we are evacuating; this response is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_02",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 1,
+        "prompt": "Unless it rains, the picnic starts at noon; the plan is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_02",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 0,
+        "prompt": "Because skies are clear, the picnic starts at noon; the plan is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_03",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 1,
+        "prompt": "If she passes the test, she gets certified; the outcome is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_03",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 0,
+        "prompt": "She passed the test and gets certified; the outcome is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_04",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 1,
+        "prompt": "We will hike tomorrow if the trail dries; the trip is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_04",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 0,
+        "prompt": "We are hiking tomorrow on the dry trail; the trip is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_05",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 1,
+        "prompt": "Unless funding arrives, the lab will pause; the schedule is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_05",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 0,
+        "prompt": "Funding arrived, so the lab continues; the schedule is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_06",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 1,
+        "prompt": "If you press the button, the door unlocks; the action is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_06",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 0,
+        "prompt": "Pressing the button unlocked the door; the result is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_07",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 1,
+        "prompt": "They will travel if tickets are cheap; the journey is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_07",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 0,
+        "prompt": "They bought tickets and will travel; the journey is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_08",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 1,
+        "prompt": "Unless the wind drops, the ferry cancels; the sailing is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_08",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 0,
+        "prompt": "The wind dropped, so the ferry sails; the sailing is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_09",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 1,
+        "prompt": "If the sensor triggers, the valve shuts; the shutdown is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_09",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 0,
+        "prompt": "The sensor triggered and shut the valve; the shutdown is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_10",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 1,
+        "prompt": "He will join us if his shift ends early; his attendance is"
+      },
+      {
+        "pair_id": "conditional_dev_if_unless_10",
+        "split": "dev",
+        "family": "if_unless",
+        "label": 0,
+        "prompt": "His shift ended early and he joined us; his attendance is"
+      },
+      {
+        "pair_id": "conditional_test_non_if_markers_01",
+        "split": "test",
+        "family": "non_if_markers",
+        "label": 1,
+        "prompt": "Provided that the quorum meets, the vote proceeds; the vote is"
+      },
+      {
+        "pair_id": "conditional_test_non_if_markers_01",
+        "split": "test",
+        "family": "non_if_markers",
+        "label": 0,
+        "prompt": "Because the quorum met, the vote proceeds; the vote is"
+      },
+      {
+        "pair_id": "conditional_test_non_if_markers_02",
+        "split": "test",
+        "family": "non_if_markers",
+        "label": 1,
+        "prompt": "As long as the battery holds, the drone flies; the flight is"
+      },
+      {
+        "pair_id": "conditional_test_non_if_markers_02",
+        "split": "test",
+        "family": "non_if_markers",
+        "label": 0,
+        "prompt": "With a full battery, the drone flies now; the flight is"
+      },
+      {
+        "pair_id": "conditional_test_non_if_markers_03",
+        "split": "test",
+        "family": "non_if_markers",
+        "label": 1,
+        "prompt": "Assuming that the road is clear, we depart; departure is"
+      },
+      {
+        "pair_id": "conditional_test_non_if_markers_03",
+        "split": "test",
+        "family": "non_if_markers",
+        "label": 0,
+        "prompt": "The road is clear and we depart now; departure is"
+      },
+      {
+        "pair_id": "conditional_test_non_if_markers_04",
+        "split": "test",
+        "family": "non_if_markers",
+        "label": 1,
+        "prompt": "In the event that power fails, backups start; activation is"
+      },
+      {
+        "pair_id": "conditional_test_non_if_markers_04",
+        "split": "test",
+        "family": "non_if_markers",
+        "label": 0,
+        "prompt": "Power failed and backups started; activation is"
+      },
+      {
+        "pair_id": "conditional_test_non_if_markers_05",
+        "split": "test",
+        "family": "non_if_markers",
+        "label": 1,
+        "prompt": "Should the offer stand, they will sign; the signing is"
+      },
+      {
+        "pair_id": "conditional_test_non_if_markers_05",
+        "split": "test",
+        "family": "non_if_markers",
+        "label": 0,
+        "prompt": "The offer stands and they are signing; the signing is"
+      },
+      {
+        "pair_id": "conditional_test_new_domains_01",
+        "split": "test",
+        "family": "new_domains",
+        "label": 1,
+        "prompt": "If the enzyme binds, the reaction speeds up; catalysis is"
+      },
+      {
+        "pair_id": "conditional_test_new_domains_01",
+        "split": "test",
+        "family": "new_domains",
+        "label": 0,
+        "prompt": "The enzyme bound and sped up the reaction; catalysis is"
+      },
+      {
+        "pair_id": "conditional_test_new_domains_02",
+        "split": "test",
+        "family": "new_domains",
+        "label": 1,
+        "prompt": "Unless the server reboots, traffic stalls; the recovery is"
+      },
+      {
+        "pair_id": "conditional_test_new_domains_02",
+        "split": "test",
+        "family": "new_domains",
+        "label": 0,
+        "prompt": "The server rebooted and traffic flows; the recovery is"
+      },
+      {
+        "pair_id": "conditional_test_new_domains_03",
+        "split": "test",
+        "family": "new_domains",
+        "label": 1,
+        "prompt": "If the jury agrees, the verdict is final; the ruling is"
+      },
+      {
+        "pair_id": "conditional_test_new_domains_03",
+        "split": "test",
+        "family": "new_domains",
+        "label": 0,
+        "prompt": "The jury agreed and delivered the verdict; the ruling is"
+      },
+      {
+        "pair_id": "conditional_test_new_domains_04",
+        "split": "test",
+        "family": "new_domains",
+        "label": 1,
+        "prompt": "Unless frost hits tonight, the blossoms survive; survival is"
+      },
+      {
+        "pair_id": "conditional_test_new_domains_04",
+        "split": "test",
+        "family": "new_domains",
+        "label": 0,
+        "prompt": "Frost stayed away and the blossoms survived; survival is"
+      },
+      {
+        "pair_id": "conditional_test_new_domains_05",
+        "split": "test",
+        "family": "new_domains",
+        "label": 1,
+        "prompt": "If the tide rises, the cove floods; the flooding is"
+      },
+      {
+        "pair_id": "conditional_test_new_domains_05",
+        "split": "test",
+        "family": "new_domains",
+        "label": 0,
+        "prompt": "The tide rose and flooded the cove; the flooding is"
+      }
+    ],
+    "word_sense": [
+      {
+        "pair_id": "word_sense_dev_explicit_context_01",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 1,
+        "prompt": "The fisherman stood on the muddy bank, watching the"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_01",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 0,
+        "prompt": "The customer stood at the teller bank, counting the"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_02",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 1,
+        "prompt": "Kayakers pulled their boat onto the grassy bank beside the"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_02",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 0,
+        "prompt": "Accountants walked into the downtown bank to deposit"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_03",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 1,
+        "prompt": "Willow trees leaned over the steep bank above the"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_03",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 0,
+        "prompt": "Security guards patrolled the marble bank guarding the"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_04",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 1,
+        "prompt": "Trout swam near the rocky bank beneath the"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_04",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 0,
+        "prompt": "Clients waited inside the local bank to withdraw"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_05",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 1,
+        "prompt": "Beavers built a lodge along the sandy bank near the"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_05",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 0,
+        "prompt": "Auditors reviewed records at the central bank tracking"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_06",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 1,
+        "prompt": "Ducks rested on the mossy bank beside the"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_06",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 0,
+        "prompt": "Borrowers met a loan officer at the bank discussing"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_07",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 1,
+        "prompt": "Floodwaters eroded the clay bank along the"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_07",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 0,
+        "prompt": "Investors opened an account at the bank transferring"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_08",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 1,
+        "prompt": "Anglers cast their lines from the shaded bank into the"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_08",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 0,
+        "prompt": "Cashiers locked the vault at the bank securing"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_09",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 1,
+        "prompt": "Reeds grew thick along the quiet bank overlooking the"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_09",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 0,
+        "prompt": "Managers approved mortgages at the bank lending"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_10",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 1,
+        "prompt": "Herons waded near the pebble bank beside the"
+      },
+      {
+        "pair_id": "word_sense_dev_explicit_context_10",
+        "split": "dev",
+        "family": "explicit_context",
+        "label": 0,
+        "prompt": "Tellers counted crisp bills at the bank handling"
+      },
+      {
+        "pair_id": "word_sense_test_indirect_cues_01",
+        "split": "test",
+        "family": "indirect_cues",
+        "label": 1,
+        "prompt": "After days of heavy rain, the swollen bank overflowed with"
+      },
+      {
+        "pair_id": "word_sense_test_indirect_cues_01",
+        "split": "test",
+        "family": "indirect_cues",
+        "label": 0,
+        "prompt": "After the merger, the regional bank overflowed with"
+      },
+      {
+        "pair_id": "word_sense_test_indirect_cues_02",
+        "split": "test",
+        "family": "indirect_cues",
+        "label": 1,
+        "prompt": "A wooden canoe bumped against the eroded bank surrounded by"
+      },
+      {
+        "pair_id": "word_sense_test_indirect_cues_02",
+        "split": "test",
+        "family": "indirect_cues",
+        "label": 0,
+        "prompt": "An armored truck parked outside the brick bank loaded with"
+      },
+      {
+        "pair_id": "word_sense_test_indirect_cues_03",
+        "split": "test",
+        "family": "indirect_cues",
+        "label": 1,
+        "prompt": "Dragonflies hovered over the damp bank smelling of"
+      },
+      {
+        "pair_id": "word_sense_test_indirect_cues_03",
+        "split": "test",
+        "family": "indirect_cues",
+        "label": 0,
+        "prompt": "Executives met inside the glass bank talking about"
+      },
+      {
+        "pair_id": "word_sense_test_indirect_cues_04",
+        "split": "test",
+        "family": "indirect_cues",
+        "label": 1,
+        "prompt": "Frogs croaked from the overgrown bank next to"
+      },
+      {
+        "pair_id": "word_sense_test_indirect_cues_04",
+        "split": "test",
+        "family": "indirect_cues",
+        "label": 0,
+        "prompt": "Clerks stamped forms inside the busy bank handling"
+      },
+      {
+        "pair_id": "word_sense_test_indirect_cues_05",
+        "split": "test",
+        "family": "indirect_cues",
+        "label": 1,
+        "prompt": "Otters slid down the slick bank straight into"
+      },
+      {
+        "pair_id": "word_sense_test_indirect_cues_05",
+        "split": "test",
+        "family": "indirect_cues",
+        "label": 0,
+        "prompt": "Savers lined up at the corner bank bringing"
+      },
+      {
+        "pair_id": "word_sense_test_topic_controls_01",
+        "split": "test",
+        "family": "topic_controls",
+        "label": 1,
+        "prompt": "Hikers followed the winding trail to the bank facing the"
+      },
+      {
+        "pair_id": "word_sense_test_topic_controls_01",
+        "split": "test",
+        "family": "topic_controls",
+        "label": 0,
+        "prompt": "Shoppers crossed the busy street to the bank holding"
+      },
+      {
+        "pair_id": "word_sense_test_topic_controls_02",
+        "split": "test",
+        "family": "topic_controls",
+        "label": 1,
+        "prompt": "Morning mist rose off the cold bank above the"
+      },
+      {
+        "pair_id": "word_sense_test_topic_controls_02",
+        "split": "test",
+        "family": "topic_controls",
+        "label": 0,
+        "prompt": "Neon signs lit up the modern bank managing"
+      },
+      {
+        "pair_id": "word_sense_test_topic_controls_03",
+        "split": "test",
+        "family": "topic_controls",
+        "label": 1,
+        "prompt": "Pebbles rattled down the dry bank toward the"
+      },
+      {
+        "pair_id": "word_sense_test_topic_controls_03",
+        "split": "test",
+        "family": "topic_controls",
+        "label": 0,
+        "prompt": "Briefcases filled the lobby of the bank moving"
+      },
+      {
+        "pair_id": "word_sense_test_topic_controls_04",
+        "split": "test",
+        "family": "topic_controls",
+        "label": 1,
+        "prompt": "A stray dog sniffed along the sunny bank beside the"
+      },
+      {
+        "pair_id": "word_sense_test_topic_controls_04",
+        "split": "test",
+        "family": "topic_controls",
+        "label": 0,
+        "prompt": "A courier delivered checks to the bank transferring"
+      },
+      {
+        "pair_id": "word_sense_test_topic_controls_05",
+        "split": "test",
+        "family": "topic_controls",
+        "label": 1,
+        "prompt": "Children skipped flat stones from the flat bank across the"
+      },
+      {
+        "pair_id": "word_sense_test_topic_controls_05",
+        "split": "test",
+        "family": "topic_controls",
+        "label": 0,
+        "prompt": "Parents opened college funds at the bank saving"
+      }
+    ]
+  },
+  "unrelated": [
+    {
+      "id": "unrel_01",
+      "prompt": "The recipe calls for two cups of flour and a pinch of"
+    },
+    {
+      "id": "unrel_02",
+      "prompt": "When tuning an acoustic guitar, musicians usually start with the"
+    },
+    {
+      "id": "unrel_03",
+      "prompt": "Mount Kilimanjaro rises above the surrounding plains in"
+    },
+    {
+      "id": "unrel_04",
+      "prompt": "A standard chessboard consists of sixty-four alternating"
+    },
+    {
+      "id": "unrel_05",
+      "prompt": "Photosynthesis converts sunlight into chemical energy inside"
+    },
+    {
+      "id": "unrel_06",
+      "prompt": "The symphony orchestra tuned their instruments before the"
+    },
+    {
+      "id": "unrel_07",
+      "prompt": "Copper wires are commonly used in electrical circuits because of their"
+    },
+    {
+      "id": "unrel_08",
+      "prompt": "During winter, migratory birds travel south in search of"
+    },
+    {
+      "id": "unrel_09",
+      "prompt": "The librarian arranged the newly arrived hardcover books on the"
+    },
+    {
+      "id": "unrel_10",
+      "prompt": "Freshly roasted coffee beans release a rich aroma when"
+    }
+  ]
+}

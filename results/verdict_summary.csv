@@ -1,0 +1,7 @@
+feature,latent_id,test_auroc,net_steer_s,net_ci,ablation_pos_mean,spec_ratio,associated,steerable,specific,used_normally
+negation,11302,0.55,0.214,"[0.087, 0.330]",-0.01,4.37,not supported,supported,supported,supported
+certainty,23490,0.585,0.826,"[0.715, 0.950]",-0.06,14.87,weak,supported,supported,supported
+obligation,14118,0.595,0.088,"[-0.132, 0.315]",0.001,3.77,weak,weak,supported,not supported
+past_present,3843,0.5,0.339,"[0.204, 0.474]",0.0,0.0,not supported,supported,not supported,not supported
+conditional,16021,0.66,0.271,"[0.106, 0.448]",-0.016,0.96,weak,supported,not supported,supported
+word_sense,8449,0.935,1.018,"[0.837, 1.218]",-0.224,19.62,supported,supported,supported,supported
