@@ -20,7 +20,7 @@ Tests six SAE features (one per topic) to see whether they follow a language ide
 | Word meaning ("bank") | 8449 | ' water' − ' money' |
 
 ## Files
-- `sae_feature_investigation.ipynb`: main notebook, run top to bottom
+- `sae_feature_investigation_group_7.ipynb`: main notebook, run top to bottom
 - `sae_utils.py`: helper functions used by the notebook
 - `prompts.json`: all prompts and topic settings
 - `frozen_config.json`: settings saved before any test prompt is loaded (created by the notebook)
